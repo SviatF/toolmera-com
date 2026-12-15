@@ -1,3 +1,4 @@
+import { DeveloperAttribution } from '@/components/DeveloperAttribution';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ChevronRight, Globe2 } from 'lucide-react';
@@ -49,6 +50,7 @@ export default function EnglishLocalizedHub(){
       <div className="categoryGrid">{items.map(item=><Link className="categoryCard accent-blue" href={item.href} key={item.href}><span className="categoryIcon"><Globe2 size={24}/></span><div><h3>{item.name}</h3><p>{item.description}</p></div><span>Open tool <ArrowRight size={14}/></span></Link>)}</div>
     </section>
     <section className="shell workflowLinks"><span className="sectionKicker">LANGUAGE VERSIONS</span><div><Link href="/de/">Deutsch<ArrowRight size={14}/></Link><Link href="/hi/">हिन्दी<ArrowRight size={14}/></Link><Link href="/ru/">Русский<ArrowRight size={14}/></Link></div></section>
+    <div className="shell"><DeveloperAttribution locale="en"/></div>
     {schemas.map((schema,index)=><script key={index} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>)}
   </main><Footer/></>;
 }

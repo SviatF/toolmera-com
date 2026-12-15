@@ -1,3 +1,4 @@
+import { DeveloperAttribution } from '@/components/DeveloperAttribution';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { InfoPage } from '@/components/InfoPage';
@@ -23,5 +24,6 @@ export default function Page(){
     <p>Local file processing means a browser can complete many file tasks without sending the file to a Toolmera processing server. Site analytics can still measure page and tool interactions; our privacy documentation explains what is collected and how the site is operated.</p>
     <h2>Corrections and feedback</h2>
     <p>If you find a calculation, conversion, source or explanation that appears wrong, send the tool URL and the inputs needed to reproduce the issue through our contact page.</p>
+    <DeveloperAttribution about/>
   </InfoPage>;
 }
