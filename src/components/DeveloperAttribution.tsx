@@ -58,7 +58,7 @@ export function DeveloperAttribution({locale='en',about=false}:{locale?:Locale;a
   if(about) graph.push({'@type':'AboutPage','@id':'https://toolmera.com/about/#page',url:'https://toolmera.com/about/',name:'About Toolmera',inLanguage:'en',isPartOf:{'@id':website['@id']},mainEntity:{'@id':product['@id']}});
   return <section className={styles.panel} lang={locale==='in'?'en':locale} aria-label={heading}>
     <div className={styles.mark} aria-hidden="true"><svg viewBox="0 0 338 221" width="54" height="36" fill="currentColor"><path d="M0 221 173 0H309L239 92H211Q195 92 184 105L94 221Z"/><path d="M125 221 207 116Q214 108 225 108H338L248 221Z"/></svg></div>
-    <div className={styles.copy}><h2>{heading}</h2><p>{description}</p><a href="https://pts-cooperation.com/" className={styles.link} aria-label={cta+': PTS Cooperation'}>PTS Cooperation <span aria-hidden="true">↗</span></a></div>
+    <div className={styles.copy}><h2>{heading}</h2><p>{description}</p><a data-ecosystem-link="pts" data-ecosystem-language={locale==='in'?'en-IN':locale} data-ecosystem-placement={about?'about_page':'developer_block'} href={`https://pts-cooperation.com/?utm_source=toolmera&utm_medium=referral&utm_campaign=pts_ecosystem&utm_content=${about?'about_page':'developer_block'}`} className={styles.link} aria-label={cta+': PTS Cooperation'}>PTS Cooperation <span aria-hidden="true">↗</span></a></div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}}/>
   </section>;
 }

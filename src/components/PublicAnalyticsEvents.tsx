@@ -15,6 +15,14 @@ export function PublicAnalyticsEvents() {
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
+      const ecosystem = target.closest('a[data-ecosystem-link="pts"]') as HTMLAnchorElement | null;
+      if (ecosystem) {
+        if (new URL(ecosystem.href).origin !== 'https://pts-cooperation.com') return;
+        if (navigator.doNotTrack === '1' || (navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl === true) return;
+        pushAnalyticsEvent({event:'ecosystem_click',source_brand:'toolmera',destination_brand:'pts',source_page:window.location.pathname,destination_url:'https://pts-cooperation.com/',link_placement:ecosystem.dataset.ecosystemPlacement,language:ecosystem.dataset.ecosystemLanguage});
+        return;
+      }
+
       const download = target.closest('a[download]') as HTMLAnchorElement | null;
       if (download) {
         pushAnalyticsEvent({
