@@ -1,3 +1,4 @@
+import { DeveloperAttribution } from '@/components/DeveloperAttribution';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, LockKeyhole, Zap, UserRoundCheck, ImageIcon, FileText, Calculator, Repeat2, TextCursorInput, Code2, QrCode, Clock3, Globe2, Activity, Cpu, Radio, ScanLine, CircleDollarSign } from 'lucide-react';
@@ -27,13 +28,6 @@ export const metadata: Metadata = {
 const categoryIcons: Record<string, typeof ImageIcon> = { image: ImageIcon, pdf: FileText, calculators: Calculator, converters: Repeat2, generators: QrCode, time: Clock3, text: TextCursorInput, developer: Code2, 'website-analysis': Globe2 };
 
 export default function Home() {
-  const websiteSchema = {
-    "@context":"https://schema.org",
-    "@type":"WebSite",
-    name:"Toolmera",
-    url:"https://toolmera.com/",
-    description:"Free online tools for files, calculators, converters, currency exchange rates, generators, time, developer tasks and website analysis."
-  };
   const featured = tools.filter(t => ['website-traffic-checker','website-analyzer','qr-code','png-webp','merge-pdf','percentage'].includes(t.id));
   const searchTools = tools.map(t=>({id:t.id,name:t.name,short:t.short,slug:t.slug,categoryLabel:t.categoryLabel,url:toolUrl(t)}));
   const priorityLinks=seoPriorityTargets.map(target=>({target,tool:tools.find(tool=>tool.id===target.id&&!tool.country)})).filter(row=>Boolean(row.tool));
@@ -113,5 +107,6 @@ export default function Home() {
         </div>
       </div>
     </section>
-  </main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteSchema)}}/><Footer/></>;
+    <div className="shell"><DeveloperAttribution/></div>
+  </main><Footer/></>;
 }

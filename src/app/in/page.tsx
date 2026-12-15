@@ -1,3 +1,4 @@
+import { DeveloperAttribution } from '@/components/DeveloperAttribution';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Landmark, Percent, ShieldCheck, TrendingUp } from 'lucide-react';
@@ -61,5 +62,6 @@ export default function India(){
       <p>Our methodology explains worked examples, source selection, browser-side processing and the line between mathematical estimates and provider-specific advice.</p>
       <Link className="inlineArrowLink" href="/methodology/">Read the methodology <ArrowRight size={16}/></Link>
     </section>
+    <div className="shell"><DeveloperAttribution locale="in"/></div>
   </main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><Footer/></>;
 }
