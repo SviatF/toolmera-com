@@ -1,7 +1,7 @@
 'use client';
 
 export type AnalyticsEvent = {
-  event: 'tool_action' | 'file_download' | 'copy_result' | 'search_used';
+  event: 'tool_action' | 'file_download' | 'copy_result' | 'search_used' | 'ecosystem_click';
   [key: string]: string | number | boolean | undefined;
 };
 
